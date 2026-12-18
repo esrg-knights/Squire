@@ -95,6 +95,13 @@ class NCFileTestCase(TestCase):
     def test_str(self):
         self.assertEqual(str(SquireNextCloudFile.objects.first()), "File: Initial file")
 
+    def test_files_are_ordered_by_display_name(self):
+        folder = SquireNextCloudFolder.objects.first()
+        SquireNextCloudFile.objects.create(display_name="Zebra file", file_name="zebra.pdf", folder=folder)
+        SquireNextCloudFile.objects.create(display_name="Apple file", file_name="apple.pdf", folder=folder)
+        names = list(folder.files.values_list("display_name", flat=True))
+        self.assertEqual(names, sorted(names))
+
 
 class NCFolderTestcase(TestCase):
     fixtures = ["nextcloud_integration/nextcloud_fixtures"]
@@ -141,3 +148,9 @@ class NCFolderTestcase(TestCase):
 
     def test_str(self):
         self.assertEqual(str(SquireNextCloudFolder.objects.first()), "Folder: Initial folder")
+
+    def test_folders_are_ordered_by_display_name(self):
+        SquireNextCloudFolder.objects.create(display_name="Zeta folder", path="/zeta/")
+        SquireNextCloudFolder.objects.create(display_name="Alpha folder", path="/alpha/")
+        names = list(SquireNextCloudFolder.objects.values_list("display_name", flat=True))
+        self.assertEqual(names, sorted(names))

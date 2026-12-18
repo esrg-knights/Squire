@@ -27,6 +27,9 @@ class SquireNextCloudFolder(models.Model):
         default=True, help_text="Whether this folder is displayed on the " "association download page"
     )
 
+    class Meta:
+        ordering = ["display_name"]
+
     def __init__(self, *args, **kwargs):
         super(SquireNextCloudFolder, self).__init__(*args, **kwargs)
         if self.id:
@@ -91,6 +94,7 @@ class SquireNextCloudFile(models.Model):
             "sync",
         )
         unique_together = [["slug", "folder"], ["file_name", "folder"]]
+        ordering = ["display_name"]
 
     def __init__(self, *args, **kwargs):
         super(SquireNextCloudFile, self).__init__(*args, **kwargs)

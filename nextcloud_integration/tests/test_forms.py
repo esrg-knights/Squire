@@ -243,7 +243,8 @@ class FileEditFormSetTestCase(FormValidityMixin, TestCase):
 
     def setUp(self):
         super(FileEditFormSetTestCase, self).setUp()
-        self.files = SquireNextCloudFile.objects.all()
+        # Pin the order: the model's default ordering is by display_name
+        self.files = SquireNextCloudFile.objects.order_by("pk")
 
     def get_form_kwargs(self, **kwargs):
         kwargs.setdefault("nc_files", self.files)
